@@ -19,7 +19,8 @@ add_executable(orc app/main.cpp
         core/MapParsing.h
         core/GameState.cpp
         core/GameState.h
-        core/Position.h)
+        core/Position.h
+        render/Renderer.h)
 target_include_directories(orc PRIVATE ${CMAKE_SOURCE_DIR})
 target_compile_options(orc PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(orc PRIVATE SFML::Graphics)
