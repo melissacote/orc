@@ -11,6 +11,9 @@ class SfmlRenderer : public Renderer {
     public:
     SfmlRenderer(int widthInTiles, int heightInTiles);
     void draw(const GameState& state) override;
+    bool isOpen() const;
+    std::optional<sf::Event> pollEvent();
+    void close();
 };
 
 

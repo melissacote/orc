@@ -54,3 +54,21 @@ void SfmlRenderer::draw(const GameState &state)
     m_window.display();
 }
 
+bool SfmlRenderer::isOpen() const
+{
+    return m_window.isOpen();
+}
+
+std::optional<sf::Event> SfmlRenderer::pollEvent()
+{
+    return m_window.pollEvent();
+}
+
+void SfmlRenderer::close()
+{
+    m_window.close();
+}
+
+
+
+
