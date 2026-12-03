@@ -8,6 +8,7 @@
 #include "core/GameState.h"
 #include "core/Map.h"
 #include "core/MapParsing.h"
+#include "render/SfmlRenderer.h"
 
 int main()
 {
@@ -25,27 +26,21 @@ int main()
     try
     {
         Map newMap = mapFromStrings(layout);
-        std::cout << "Map is " << newMap.getWidth() << "x" << newMap.getHeight() << "\n";
-        std::cout << "Map tile 1,1 is a Floor: " << (newMap.at(1, 1) == Tile::Floor) << "\n";
-        std::cout << "Map tile 3,2 is a Wall: " << (newMap.at(3, 2) == Tile::Wall) << "\n";
 
-        GameState state = GameState(std::move(newMap), {5, 5});
-        std::cout << "GameState created successfully!\n";
+        auto state = GameState(std::move(newMap), {5, 5});
 
-        sf::RenderWindow window(sf::VideoMode({640u, 480u}), "Orc");
+        auto renderer = SfmlRenderer(state.getMap().getWidth(), state.getMap().getHeight());
 
-        while (window.isOpen())
+        while (renderer.isOpen())
         {
-            while (const std::optional event = window.pollEvent())
+            while (const std::optional event = renderer.pollEvent())
             {
                 if (event->is<sf::Event::Closed>())
                 {
-                    window.close();
+                    renderer.close();
                 }
             }
-
-            window.clear();
-            window.display();
+            renderer.draw(state);
         }
     }
     catch (const std::exception& e)
